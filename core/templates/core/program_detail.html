@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}{{ program.title }} | {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="detail-hero"><div class="wrap">
+  <a class="back" href="{% url 'home' %}#programs">Back to programs</a>
+  <h1>{{ program.icon }} {{ program.title }}</h1>
+  <p class="lead">{{ program.summary }}</p>
+</div></section>
+<section class="wrap detail">
+  {% if program.image %}<img src="{{ program.image.url }}" alt="{{ program.title }}">{% endif %}
+  <div class="prose">{{ program.description|linebreaks }}</div>
+  <a class="btn" href="{% url 'home' %}#contact">Join this program</a>
+</section>
+{% if others %}<section class="wrap"><div class="sec-head"><h2>More programs</h2></div>
+<div class="programs three">{% for p in others %}<a class="card" href="{{ p.get_absolute_url }}"><div class="card-img" {% if p.image %}style="background-image:url('{{ p.image.url }}')"{% endif %}>{% if not p.image %}<span>{{ p.icon }}</span>{% endif %}</div><div class="card-body"><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div></a>{% endfor %}</div></section>{% endif %}
+{% endblock %}

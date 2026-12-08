@@ -1,0 +1,51 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.site_name }}{% endblock %}</title>
+<meta name="description" content="{{ site.short_description|truncatechars:155 }}">
+<link rel="icon" href="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.jpg' %}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="{% url 'home' %}">
+    <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.jpg' %}{% endif %}" alt="">
+    <span>Pulse <i>and</i> Pivot</span>
+  </a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('menu-open'))">Menu</button>
+  <nav>
+    <a href="{% url 'home' %}#about">About</a>
+    <a href="{% url 'home' %}#programs">Programs</a>
+    <a href="{% url 'home' %}#gallery">Gallery</a>
+    <a href="{% url 'home' %}#team">Team</a>
+    <a class="btn small" href="{% url 'home' %}#contact">Join us</a>
+  </nav>
+</header>
+{% if messages %}<div class="flash">{% for m in messages %}<p class="{{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-logo" src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.jpg' %}{% endif %}" alt="{{ site.site_name }}">
+      <p>{{ site.footer_note }}</p>
+    </div>
+    <div>
+      <h4>Say hello</h4>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p><a href="tel:{{ site.phone_link }}">{{ site.phone_1 }}</a>{% if site.phone_2 %}<br>{{ site.phone_2 }}{% endif %}</p>
+      {% if site.address %}<p>{{ site.address }}</p>{% endif %}
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <div class="socials">{% for name, url in site.socials %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% empty %}<span class="muted">Links coming soon</span>{% endfor %}</div>
+    </div>
+  </div>
+  <p class="copy">© {% now "Y" %} {{ site.site_name }}</p>
+</footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
