@@ -29,8 +29,8 @@ Python 3.10+, Django 5, SQLite, Pillow, WhiteNoise
 ## Getting started
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/pulse-and-pivot-website.git
-cd pulse-and-pivot-website
+git clone https://github.com/maganthony223-maker/pulse-and-pivot-youth-initiative.git
+cd pulse-and-pivot-youth-initiative
 
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
