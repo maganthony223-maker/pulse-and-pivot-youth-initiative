@@ -69,3 +69,28 @@ Then run `python manage.py collectstatic`. Uploaded images are saved in `media/`
 ## Contact
 
 pulsepivotyouthinitiative@gmail.com | +256 705 147803 / +256 707 488023
+
+## Free hosting on Render
+
+Render's free plan has no permanent disk, so this project uses two free helpers: a Postgres database (Neon) and Cloudinary for uploaded images.
+
+1. Create a free database at neon.tech and copy its connection string (`DATABASE_URL`).
+2. Create a free account at cloudinary.com and copy the API environment variable (`CLOUDINARY_URL`).
+3. On render.com choose **New > Web Service**, connect this repository, and set:
+   - Build Command: `./build.sh`
+   - Start Command: `gunicorn config.wsgi:application`
+   - Instance type: Free
+4. Add these environment variables:
+
+| Key | Value |
+|---|---|
+| `PYTHON_VERSION` | `3.12.3` |
+| `SECRET_KEY` | a long random string |
+| `DEBUG` | `False` |
+| `DATABASE_URL` | from Neon |
+| `CLOUDINARY_URL` | from Cloudinary |
+| `DJANGO_SUPERUSER_USERNAME` | admin |
+| `DJANGO_SUPERUSER_EMAIL` | pulsepivotyouthintiative@gmail.com |
+| `DJANGO_SUPERUSER_PASSWORD` | admin123 |
+
+The free service sleeps after 15 minutes without visitors and takes about a minute to wake up.
